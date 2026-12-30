@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Combined permission set group for Admissions Head combining Admissions Core and Admissions Management. Does not include Bypass_Validation.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Admissions Head</label>
+    <permissionSets>Admissions_Core</permissionSets>
+    <permissionSets>Admissions_Management</permissionSets>
+</PermissionSetGroup>

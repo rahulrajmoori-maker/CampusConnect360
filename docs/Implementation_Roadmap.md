@@ -11,7 +11,7 @@ Every phase follows the strict delivery cycle: **Inspect → Design → Inventor
 | **4** | Lightning Apps & UI Configuration | 21 components (7 tabs, 2 RTs, 3 compact layouts, 2 layouts, 2 paths, 2 apps, 3 FlexiPages incl. Dynamic Forms) | `feature/phase-04-salesforce-ui` | **Deployed & Verified (`0Afbm00000to4dRCAQ`)** |
 | **5** | Validation Rules | 20 components (`Bypass_Validation` + 19 validation rules across 6 objects) | `feature/phase-05-validation-rules` | **Deployed & Verified (`0Afbm00000tnb6oCAA`)** |
 | **6** | Salesforce Flow Automation | 4 core Flows deployed in `Draft` (`0Afbm00000toAyzCAE`); 5 deferred on missing queues/emails/fields | `feature/phase-06-flow-automation` | **Deployed & Verified (`Draft`)** |
-| **7** | Security Architecture | Profiles, permission sets, permission set group, OWD, role hierarchy, queues, public groups, sharing rules, Apex sharing | `feature/phase-07-security` | Planned |
+| **7** | Security Architecture | 9 components (4 PS, `Admissions_Head` PSG, `International_Office` group, 3 campus queues; Apex sharing deferred to Phase 8) | `feature/phase-07-security` | **Local Validated (`0Afbm00000toE6XCAU`), Not Deployed** |
 | **8** | Apex Business Logic | `EligibilityEngine` + rules + CMDT, Trigger/Handler, `MeritListJob`, `Merit_List_Published__e`, sharing service, `TestDataFactory`, tests | `feature/phase-08-apex` | Planned |
 | **9** | Placement Drive Board LWC | `driveBoard`, `studentCard`, `driveFilters`, `DriveBoardController`, LMS channel, bulk shortlist, toast/loading/empty/error states | `feature/phase-09-placement-lwc` | Planned |
 | **10** | Reports & Dashboard | 6 reports + `CampusConnect Command Centre` dashboard with Campus/Programme filters | `feature/phase-10-reporting` | Planned |

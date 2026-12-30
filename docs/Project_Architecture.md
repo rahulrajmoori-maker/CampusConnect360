@@ -20,6 +20,7 @@
 | Phase 4 Lightning UI & Apps | **Deployed & Verified** (`0Afbm00000to4dRCAQ`, 21/21 components: 7 tabs, 2 RTs, 3 compact layouts, 2 layouts, 2 paths, 2 apps, 3 FlexiPages incl. Dynamic Forms) |
 | Phase 5 Validation Rules | **Deployed & Verified** (`0Afbm00000tnb6oCAA`, 20/20 components: `Bypass_Validation` + 19 active validation rules) |
 | Phase 6 Flow Automation | **Deployed & Verified in `Draft`** (`0Afbm00000toAyzCAE`, 4/4 core Flows, NOT activated; 5 reminder/approval/placement Flows documented as blocked) |
+| Phase 7 Security Model | **Local Validated, Not Deployed** (`0Afbm00000toE6XCAU`, 9/9 components: 4 PS, `Admissions_Head` PSG, `International_Office` group, 3 campus queues) |
 
 ### Org Limits Snapshot
 | Limit | Remaining | Max |

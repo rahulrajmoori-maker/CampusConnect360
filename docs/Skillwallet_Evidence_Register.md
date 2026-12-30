@@ -45,4 +45,5 @@ Track only **genuine, verified evidence** captured directly from `CampusConnect`
 | **EV-023** | 6 | Validation | Queue audit (`0` queues in org) + XML check + API 68.0 dry-run for 4 core Flows (`Application_Before_Save`, `Application_After_Save_Document_Checklist`, `Application_Document_After_Save`, `Walk_In_Application`) | Deploy ID `0Afbm00000tnZrOCAU` (4/4, 0 invalid XML) | 2026-12-30 | Verified |
 | **EV-024** | 6 | Deployment | Live deployment of 4 core Flows in `Draft` status (API `68.0`; preflight dry-run `0Afbm00000tnsduCAA`) | Deploy ID `0Afbm00000toAyzCAE` (4/4, `Draft`) | 2026-12-30 | Verified |
 | **EV-025** | 6 | Post-Deploy Audit | Live Metadata API retrieve verifying all 4 Flows remain `status=Draft`, `apiVersion=68.0`, exact objects & trigger types | `phase6-verify/unpackaged.zip` | 2026-12-30 | Verified |
-| *EV-026+* | 7–13 | Pending | Security, Apex, LWC, Reports, Migration, QA, UAT | — | — | Not yet captured |
+| **EV-026** | 7 | Validation | Live license/group audit (`Salesforce` 4/4, `Platform` 0/6, `0` existing queues/groups) + XML check + API 68.0 dry-run for 9 Phase 7 security components | Deploy ID `0Afbm00000toE6XCAU` (9/9, 0 invalid XML) | 2026-12-30 | Verified |
+| *EV-027+* | 7–13 | Pending | Phase 7 live deploy, Apex, LWC, Reports, Migration, QA, UAT | — | — | Not yet captured |
