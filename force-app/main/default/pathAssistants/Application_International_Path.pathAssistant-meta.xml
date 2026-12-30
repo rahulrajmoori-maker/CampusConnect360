@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Application__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>International Application Status Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Applicant__c</fieldNames>
+        <fieldNames>Programme__c</fieldNames>
+        <fieldNames>Passport_Number__c</fieldNames>
+        <info>Verify Passport Number and International quota on submission.</info>
+        <picklistValueName>Submitted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Documents_Required_Count__c</fieldNames>
+        <fieldNames>Documents_Verified_Count__c</fieldNames>
+        <fieldNames>Ready_for_Interview__c</fieldNames>
+        <info>Verify all required international documents (including Passport) before Interview.</info>
+        <picklistValueName>Document Verification</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Interview_Count__c</fieldNames>
+        <fieldNames>Average_Interview_Score__c</fieldNames>
+        <fieldNames>Merit_Score__c</fieldNames>
+        <info>Assign faculty interviewer and record interview scores and recommendation.</info>
+        <picklistValueName>Interview</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Offer_Deadline__c</fieldNames>
+        <fieldNames>Approved_Scholarship_Percentage__c</fieldNames>
+        <fieldNames>Scholarship_Amount__c</fieldNames>
+        <info>Confirm offer deadline and any approved scholarship award.</info>
+        <picklistValueName>Offered</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Merit_Rank__c</fieldNames>
+        <fieldNames>Scholarship_Amount__c</fieldNames>
+        <info>Applicant has accepted the offer. Complete enrolment formalities.</info>
+        <picklistValueName>Accepted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Programme__c</fieldNames>
+        <fieldNames>Passport_Number__c</fieldNames>
+        <info>Student is officially enrolled in the programme.</info>
+        <picklistValueName>Enrolled</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>International</recordTypeName>
+</PathAssistant>

@@ -54,3 +54,12 @@
 - **`Placement_Drive__c` (4)**: `Applicants_Count__c` (`COUNT`), `Shortlisted_Count__c` (`COUNT` `Status__c = 'Shortlisted'`), `Selected_Count__c` (`COUNT` `Status__c = 'Selected'`), `Selection_Rate__c` (`Formula Percent`: `IF(Applicants_Count__c = 0, 0, Selected_Count__c / Applicants_Count__c)`).
 - **`Campus__c` (1)**: `Total_Intake__c` (`Summary SUM` of `Programme__c.Total_Intake__c`).
 - **Deferred to Phase 8 (`Programme__c` Seat Fill)**: `Application__c.Programme__c` remains a `Lookup`, so native roll-up summary is unsupported. Seat utilization will be calculated via bulk-safe Apex aggregation (`AggregateResult` grouped by `Programme__c` and `Quota__c`) in Phase 8.
+
+## 6. Phase 4 UI Metadata (21 Components — Dry-Run `0Afbm00000tn8xeCAA`, Not Deployed)
+- **Custom Tabs (7)**: `Campus__c`, `Programme__c`, `Application__c`, `Document_Type__c`, `Scholarship__c`, `Placement_Drive__c`, `Drive_Application__c`.
+- **`Application__c` Record Types (2)**: `Domestic` (`Merit`/`Management`), `International` (`International`).
+- **`Application__c` Layouts (2)**: `Domestic Application Layout` (excludes `Passport_Number__c`), `International Application Layout` (includes `Passport_Number__c`).
+- **Compact Layouts (3)**: `Application_Compact_Layout`, `Drive_Application_Compact_Layout`, `Placement_Drive_Compact_Layout`.
+- **Paths (2)**: `Application_Domestic_Path`, `Application_International_Path` (`Submitted → Document Verification → Interview → Offered → Accepted → Enrolled`).
+- **Lightning Apps (2)**: `CampusConnect_Admissions`, `CampusConnect_Placements`. Utility bar Walk-in Flow deferred until Phase 6 Flow exists.
+- **FlexiPages (3)**: `Application_Record_Page`, `Placement_Drive_Record_Page`, `Drive_Application_Record_Page` (**Dynamic Forms** visibility rule: `Offer_Status__c` & `Offered_CTC__c` shown only when `Status__c EQUAL Selected`).
