@@ -15,7 +15,7 @@
 | Existing Org Custom Objects (Unrelated) | `Broker__c`, `Electronics__c`, `Property__c`, `Travel_Expense__c`, `math__c`, `showroom__c` |
 | Batch 1 Live Deployment State | **Deployed & Verified** (`0Afbm00000tnk3dCAA`, 25/25 components) |
 | Phase 2 Live Deployment State | **Deployed & Verified** (`0Afbm00000tnsvdCAA`, 53/53 components — all 10 custom objects live) |
-| Phase 2.5 Standard Extensions | **Local Validated, Not Deployed** (`0Afbm00000tnLy6CAE`, 9/9 components: `Contact`, `Account`, `User`) |
+| Phase 2.5 Standard Extensions | **Deployed & Verified** (`0Afbm00000tnw6PCAQ`, 9/9 components: `Contact`, `Account`, `User`) |
 
 ### Org Limits Snapshot
 | Limit | Remaining | Max |
