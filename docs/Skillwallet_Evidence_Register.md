@@ -23,5 +23,8 @@ Track only **genuine, verified evidence** captured directly from `CampusConnect`
 | **EV-001** | 0 | Baseline | Pre-deployment Git checkpoint (`master`) | Commit `e696f1e` (41 files) | 2026-12-30 | Verified |
 | **EV-002** | 0 | Validation | Batch 1 dry-run validation (`Campus__c` & `Programme__c`, API `68.0`) | Deploy ID `0Afbm00000tnSBZCA2` (25/25) | 2026-12-30 | Verified |
 | **EV-003** | 0 | Org Audit | Live org limits & license audit (`DataStorageMB` 5/5 MB, `Salesforce` 4/4 used, `Salesforce Platform` 0/6 used) | `CampusConnect` (`00Dbm0000180OwZEAU`) | 2026-12-30 | Verified |
-| **EV-004** | 0 | Docs | Phase 0 architecture suite & closure audit | `docs/*.md` | 2026-12-30 | Verified |
-| *EV-005+* | 1–13 | Pending | Live deployment, Apex tests, Flows, LWC, Security, Reports, UAT | — | — | Not yet captured |
+| **EV-004** | 0 | Docs | Phase 0 architecture suite & closure audit | Commit `7a286ad` (`docs/*.md`) | 2026-12-30 | Verified |
+| **EV-005** | 1 | Deployment | Live Batch 1 deployment (`Campus__c`, `Programme__c`, API `68.0`) | Deploy ID `0Afbm00000tnk3dCAA` (25/25) | 2026-12-30 | Verified |
+| **EV-006** | 1 | Post-Deploy Audit | Live Metadata API retrieve confirming all 23 custom fields, `Country__c`→`State__c` dependency, `Campus_Director__c` Lookup, `Programme__c.Campus__c` Master-Detail, `ControlledByParent` sharing (hidden fields confirmed FLS-only) | `phase1-retrieve/unpackaged.zip` | 2026-12-30 | Verified |
+| **EV-007** | 2 | Validation | Scoped dry-run for 8 remaining custom objects (`Document_Type__c`, `Application__c`, `Application_Document__c`, `Interview__c`, `Scholarship__c`, `Placement_Drive__c`, `Drive_Programme__c`, `Drive_Application__c`) | Deploy ID `0Afbm00000tnXmMCAU` (53/53, 0 invalid XML) | 2026-12-30 | Verified |
+| *EV-008+* | 2–13 | Pending | Phase 2 live deploy, standard object extensions, Formulas, UI, Validation Rules, Flows, Security, Apex, LWC, Reports, UAT | — | — | Not yet captured |

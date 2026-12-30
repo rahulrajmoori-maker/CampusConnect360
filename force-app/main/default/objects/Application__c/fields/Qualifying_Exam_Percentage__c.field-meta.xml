@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Qualifying_Exam_Percentage__c</fullName>
+    <description>Percentage scored by the applicant in the qualifying examination.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the qualifying examination percentage (0-100%).</inlineHelpText>
+    <label>Qualifying Exam Percentage</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>
