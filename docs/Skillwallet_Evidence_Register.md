@@ -60,4 +60,4 @@ Track only **genuine, verified evidence** captured directly from `CampusConnect`
 | **EV-038** | 11 | Migration Prep | Generated & validated 7 synthetic CSV datasets (`391` total records, `0` validation/referential errors) + `scripts/data/generate_migration_csvs.ps1` | `data/*.csv`, `docs/Data_Migration_Guide.md` | 2026-12-31 | Verified |
 | **EV-039** | 12 | Apex Regression | Live `sf apex run test` across all 3 CampusConnect test classes (`EligibilityEngineTest`, `ApplicationFrameworkTest`, `DriveBoardControllerTest`): **`15/15` passing**, 82%–100% per class | Run ID `707bm00001jcUMb` | 2026-12-31 | Verified |
 | **EV-040** | 12 | QA & UAT Docs | Created `QA_Test_Report.md`, `QA_Defect_Register.md` (`8` items), `UAT_Test_Cases.md` | `docs/QA_*.md`, `docs/UAT_Test_Cases.md` | 2026-12-31 | Verified |
-| *EV-041+* | 13 | Pending | Final README, delivery summary, release tag | — | — | Not yet captured |
+| **EV-041** | 13 | Final Delivery & Secret Audit | Created root `README.md` + 7 final delivery docs; secret scan clean (`0` matches across `288` tracked files) | `README.md`, `docs/Release_Summary.md`, `docs/Secret_Scan_Report.md` | 2026-12-31 | Verified |
