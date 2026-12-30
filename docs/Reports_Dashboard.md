@@ -23,3 +23,4 @@
 - **Running User**: `rahulrajmoori.61e7c27c4c7d@agentforce.com` (`SpecifiedUser`, 12-column grid layout)
 - **7 Components**: Applications This Cycle (`Metric`), Campus Seat Fill Source (`Metric`), Pending Documents (`Metric`), Admission Funnel by Record Type (`Bar`), Campuses & Programmes (`Bar`), Offer Acceptance Activity (`Bar`), Admissions & Placements by Campus (`Bar`).
 - **Dashboard Filters**: Deferred until Campus/Programme custom field FLS is assigned to the running user across all source reports.
+- **Completeness Audit**: See [Phase_10_Dashboard_Completeness_Audit.md](file:///C:/Users/R%20Rahul/.gemini/antigravity/scratch/CampusConnect360/docs/Phase_10_Dashboard_Completeness_Audit.md) for the exact 7-component discrepancy matrix (Lookup seat-fill limit, unassigned FLS, Custom Report Type needs, and missing `Drive_Application__c.Offer_Accepted_Date__c`).
