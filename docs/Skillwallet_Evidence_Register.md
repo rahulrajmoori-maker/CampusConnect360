@@ -1,0 +1,27 @@
+# CampusConnect 360 — Skillwallet Evidence Register
+
+Track only **genuine, verified evidence** captured directly from `CampusConnect` (`00Dbm0000180OwZEAU`) or local project execution. Never add placeholder or fabricated results.
+
+## 1. Evidence Folder Structure
+
+| Folder | Purpose |
+|---|---|
+| `docs/skillwallet/requirements/` | Official Skillwallet brief, rubrics, and user-provided requirement docs |
+| `docs/skillwallet/screenshots/` | Lightning UI, Schema Builder, Dynamic Forms, and app screenshots |
+| `docs/skillwallet/apex-tests/` | Raw `sf apex run test` logs and coverage reports |
+| `docs/skillwallet/flow-evidence/` | Flow builder diagrams, debug runs, and fault-path evidence |
+| `docs/skillwallet/lwc-evidence/` | `driveBoard`, `studentCard`, `driveFilters` UI/interaction captures |
+| `docs/skillwallet/security-evidence/` | Profiles, Permission Sets, OWD, queues, sharing rules, `runAs` logs |
+| `docs/skillwallet/reports/` | Exported report outputs & `CampusConnect Command Centre` screenshots |
+| `docs/skillwallet/demo/` | Demo script and walkthrough artifacts |
+| `docs/skillwallet/submission/` | Final packaged deliverables for Skillwallet evaluation |
+
+## 2. Recorded Evidence Index
+
+| Evidence ID | Phase | Category | Description | Reference / Deploy ID | Verified On | Status |
+|---|---:|---|---|---|---|---|
+| **EV-001** | 0 | Baseline | Pre-deployment Git checkpoint (`master`) | Commit `e696f1e` (41 files) | 2026-12-30 | Verified |
+| **EV-002** | 0 | Validation | Batch 1 dry-run validation (`Campus__c` & `Programme__c`, API `68.0`) | Deploy ID `0Afbm00000tnSBZCA2` (25/25) | 2026-12-30 | Verified |
+| **EV-003** | 0 | Org Audit | Live org limits & license audit (`DataStorageMB` 5/5 MB, `Salesforce` 4/4 used, `Salesforce Platform` 0/6 used) | `CampusConnect` (`00Dbm0000180OwZEAU`) | 2026-12-30 | Verified |
+| **EV-004** | 0 | Docs | Phase 0 architecture suite & closure audit | `docs/*.md` | 2026-12-30 | Verified |
+| *EV-005+* | 1–13 | Pending | Live deployment, Apex tests, Flows, LWC, Security, Reports, UAT | — | — | Not yet captured |

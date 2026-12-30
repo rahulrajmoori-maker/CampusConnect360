@@ -1,0 +1,31 @@
+# CampusConnect 360 — Skillwallet Requirements Traceability
+
+> **Important**: Only project requirements explicitly provided by the user are mapped below. Official external Skillwallet rubric/submission requirements not yet supplied are marked **`UNCONFIRMED`** and must be populated once the official Skillwallet brief is provided.
+
+## 1. Confirmed Project Requirements Traceability
+
+| ID | Requirement / Module | Salesforce Feature | Technical Skill | Phase | Metadata / Source Path | Testing Method | Evidence Required | Status |
+|---|---|---|---|---:|---|---|---|---|
+| **SW-01** | Admissions — Campus & Programme Foundation | Custom Objects, External ID, Dependent Picklist, Master-Detail | Data Modeling & API 68.0 | 1 | `force-app/main/default/objects/Campus__c`, `Programme__c` | Dry-run + `sf sobject describe` | Dry-run log, Schema Builder screenshot | Local Validated (`0Afbm00000tnSBZCA2`), **Not Deployed** |
+| **SW-02** | Remaining 8 Custom Objects + Standard Extensions | Custom Objects, AutoNumber, Junction, Lookups, Record Types | Relational Data Modeling | 2 | `force-app/main/default/objects/*` | Dry-run + org describe | Object inventory, ERD, screenshots | Planned |
+| **SW-03** | Formulas, Roll-Ups & Seat Utilization | Formula fields, Roll-Up Summary (`SUM/COUNT`), Apex aggregate | Declarative & Bulk Apex | 3 | `force-app/main/default/objects/*/fields/*`, Apex service | Unit tests + record checks | Formula outputs, test results | Planned |
+| **SW-04** | Lightning Apps, Layouts & Dynamic Forms | Lightning Apps, Utility Bar, Domestic/Int'l Record Types, Path, Dynamic Forms | Lightning App Builder | 4 | `applications/`, `layouts/`, `flexipages/` | UI verification | App & Dynamic Form screenshots | Planned |
+| **SW-05** | Validation Rules & Bypass Permission | 5 Validation Rules (`VR-01`–`VR-05`), Custom Permission `Bypass_Validation` | Declarative Data Integrity | 5 | `validationRules/`, `customPermissions/` | Positive/negative + bypass tests | Validation error & bypass screenshots | Planned |
+| **SW-06** | Nine Salesforce Flows | Record-Triggered, Scheduled, Approval, Screen Flows with Fault Paths | Flow Orchestration | 6 | `flows/` | Flow tests (pos/neg/bulk) | Flow interview & fault path evidence | Planned |
+| **SW-07** | Security & Sharing Model | Profiles, Permission Sets, PSG, OWD, Role Hierarchy, Queues, Sharing Rules, Apex Sharing | Salesforce Security | 7 | `profiles/`, `permissionsets/`, `queues/`, `sharingRules/` | `System.runAs()` & manual checks | Sharing & license matrix evidence | Planned |
+| **SW-08** | Apex Business Logic & Platform Event | `EligibilityEngine`, CMDT thresholds, Trigger/Handler, `MeritListJob`, `Merit_List_Published__e` | Enterprise Apex & Async | 8 | `classes/`, `triggers/`, `customMetadata/`, `objects/Merit_List_Published__e` | Apex unit/bulk/async tests | Test run output + code coverage | Planned |
+| **SW-09** | Placement Drive Board LWC | `driveBoard`, `studentCard`, `driveFilters`, `DriveBoardController`, LMS | Lightning Web Components | 9 | `lwc/`, `messageChannels/`, `classes/DriveBoardController.cls` | Jest / UI / Apex tests | LWC screenshots, bulk shortlist demo | Planned |
+| **SW-10** | Analytics & Command Centre | 6 Reports + `CampusConnect Command Centre` Dashboard (Campus/Programme filters) | Reports & Dashboards | 10 | `reports/`, `dashboards/` | Data verification + filter checks | Report exports & dashboard screenshots | Planned |
+| **SW-11** | Controlled Data Migration | External-ID upserts, Contact duplicate/matching rules | Data Management | 11 | `data/` scripts & CSVs | Re-run idempotency test | Storage check, upsert logs | Planned |
+| **SW-12** | Integration & QA | End-to-end journey, CRUD/FLS, governor-limit & regression testing | QA & Release Engineering | 12 | `docs/skillwallet/apex-tests/`, test suites | Full test execution | Consolidated QA report | Planned |
+| **SW-13** | UAT, Documentation & GitHub Release | Complete docs, demo script, screenshots, authorized release tag | Technical Delivery | 13 | `docs/`, `README.md`, Git tags | Review & sign-off | Submission package | Planned |
+
+## 2. Unconfirmed Official Skillwallet Requirements
+
+| ID | Topic | Status | Action Needed |
+|---|---|---|---|
+| **SW-U01** | Official Skillwallet problem statement / rubric PDF | `UNCONFIRMED` | Place official brief in `docs/skillwallet/requirements/` |
+| **SW-U02** | Minimum required Apex code coverage threshold (Salesforce default is 75%) | `UNCONFIRMED` | Confirm exact Skillwallet target |
+| **SW-U03** | Required video / live demo duration and presentation format | `UNCONFIRMED` | Confirm submission guidelines |
+| **SW-U04** | Required GitHub repository visibility, naming, and branch submission rules | `UNCONFIRMED` | Confirm owner authorization and repo details |
+| **SW-U05** | Mandatory screenshot / PDF report template or naming convention | `UNCONFIRMED` | Confirm evaluation template |
