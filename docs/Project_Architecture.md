@@ -16,7 +16,7 @@
 | Batch 1 Live Deployment State | **Deployed & Verified** (`0Afbm00000tnk3dCAA`, 25/25 components) |
 | Phase 2 Live Deployment State | **Deployed & Verified** (`0Afbm00000tnsvdCAA`, 53/53 components — all 10 custom objects live) |
 | Phase 2.5 Standard Extensions | **Deployed & Verified** (`0Afbm00000tnw6PCAQ`, 9/9 components: `Contact`, `Account`, `User`) |
-| Phase 3 Formulas & Roll-Ups | **Local Validated, Not Deployed** (`0Afbm00000tn8pcCAA`, 14/14 components: `Application__c` 9, `Placement_Drive__c` 4, `Campus__c` 1) |
+| Phase 3 Formulas & Roll-Ups | **Deployed & Verified** (`0Afbm00000tnj4MCAQ`, 14/14 components: `Application__c` 9, `Placement_Drive__c` 4, `Campus__c` 1) |
 
 ### Org Limits Snapshot
 | Limit | Remaining | Max |

@@ -39,7 +39,7 @@
 - **`Programme__c` (13 fields)**: `Programme_Code__c` (Unique Ext ID), `Degree__c` (B.Tech, M.Tech, MBA, BBA), `Annual_Fee__c`, `Total_Intake__c`, `Merit_Seats__c`, `Management_Seats__c`, `International_Seats__c`, `Minimum_Qualifying_Percentage__c`, `Campus__c` (Master-Detail `Campus__c`), plus retained optional fields `Department__c`, `Duration_Years__c`, `Is_Active__c`, `Description__c`.
 - **Unrelated Org Custom Objects (Untouched)**: `Broker__c`, `Electronics__c`, `Property__c`, `Travel_Expense__c`, `math__c`, `showroom__c`.
 
-## 5. Phase 3 Formulas & Roll-Up Summary Fields (14 Fields — Dry-Run `0Afbm00000tn8pcCAA`, Not Deployed)
+## 5. Phase 3 Formulas & Roll-Up Summary Fields (14 Fields — Deployed & Verified, Deploy ID `0Afbm00000tnj4MCAQ`)
 
 - **`Application__c` (9)**:
   - `Merit_Score__c` (`Formula Number`): `(0.6 * BLANKVALUE(Entrance_Score__c, 0)) + (0.4 * (BLANKVALUE(Qualifying_Exam_Percentage__c, 0) * 100))`
@@ -47,7 +47,7 @@
   - `Total_Interview_Score__c` (`Summary SUM` of `Interview__c.Total_Score__c`)
   - `Average_Interview_Score__c` (`Formula Number`): `IF(Interview_Count__c = 0, 0, Total_Interview_Score__c / Interview_Count__c)`
   - `Documents_Verified_Count__c` (`Summary COUNT` of `Application_Document__c` where `Status__c = 'Verified'`)
-  - `Documents_Required_Count__c` (`Summary COUNT` of `Application_Document__c` — *assumes all generated checklist items are required; no `Is_Optional__c` flag exists*)
+  - `Documents_Required_Count__c` (`Summary COUNT` of `Application_Document__c` — *every checklist row is treated as required because `Document_Type__c` has no `Is_Optional__c` flag; **Phase 6 checklist-generation Flow must generate only applicable rows based on `Document_Type__c.Required_For__c`**.*)
   - `Ready_for_Interview__c` (`Formula Checkbox`): `AND(Documents_Required_Count__c > 0, Documents_Verified_Count__c = Documents_Required_Count__c)`
   - `Approved_Scholarship_Percentage__c` (`Summary MAX` of `Scholarship__c.Percentage__c` where `Status__c = 'Approved'`)
   - `Scholarship_Amount__c` (`Formula Currency`): `BLANKVALUE(Programme__r.Annual_Fee__c, 0) * BLANKVALUE(Approved_Scholarship_Percentage__c, 0)` *(no `/100`; Salesforce stores Percent as decimal)*
