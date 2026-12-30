@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lightning Message Channel synchronizing filter criteria between driveFilters and driveBoard LWCs.</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Optional programme name substring filter.</description>
+        <fieldName>programme</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Optional minimum CGPA filter value.</description>
+        <fieldName>minCgpa</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Optional maximum active backlogs filter value.</description>
+        <fieldName>maxBacklogs</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Optional existing Drive Application status filter.</description>
+        <fieldName>applicationStatus</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Drive Filter Channel</masterLabel>
+</LightningMessageChannel>
