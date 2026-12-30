@@ -47,7 +47,7 @@ public with sharing class DriveBoardController {
                    Minimum_CGPA__c, Maximum_Active_Backlogs__c, Status__c
             FROM Placement_Drive__c
             WHERE Id = :driveId
-            WITH SYSTEM_MODE
+            WITH USER_MODE
             LIMIT 1
         ];
         if (drives.isEmpty()) {
@@ -69,7 +69,7 @@ public with sharing class DriveBoardController {
             SELECT Programme__r.Name
             FROM Drive_Programme__c
             WHERE Placement_Drive__c = :driveId
-            WITH SYSTEM_MODE
+            WITH USER_MODE
         ]) {
             if (dp.Programme__r != null && String.isNotBlank(dp.Programme__r.Name)) {
                 dto.eligibleProgrammes.add(dp.Programme__r.Name);
@@ -87,7 +87,7 @@ public with sharing class DriveBoardController {
             SELECT Id, Minimum_CGPA__c, Maximum_Active_Backlogs__c, Status__c
             FROM Placement_Drive__c
             WHERE Id = :driveId
-            WITH SYSTEM_MODE
+            WITH USER_MODE
             LIMIT 1
         ];
         if (drives.isEmpty()) {
@@ -102,7 +102,7 @@ public with sharing class DriveBoardController {
             SELECT Programme__c
             FROM Drive_Programme__c
             WHERE Placement_Drive__c = :driveId
-            WITH SYSTEM_MODE
+            WITH USER_MODE
         ]) {
             if (dp.Programme__c != null) {
                 allowedProgrammeIds.add(dp.Programme__c);
@@ -118,7 +118,7 @@ public with sharing class DriveBoardController {
             SELECT Student__c
             FROM Drive_Application__c
             WHERE Offer_Status__c = 'Accepted'
-            WITH SYSTEM_MODE
+            WITH USER_MODE
         ]) {
             if (accepted.Student__c != null) {
                 placedStudentIds.add(accepted.Student__c);
@@ -132,7 +132,7 @@ public with sharing class DriveBoardController {
               AND CGPA__c >= :minCgpa
               AND Active_Backlogs__c <= :maxBacklogs
               AND Id NOT IN :placedStudentIds
-            WITH SYSTEM_MODE
+            WITH USER_MODE
             ORDER BY CGPA__c DESC, Name ASC
         ];
 
@@ -142,7 +142,7 @@ public with sharing class DriveBoardController {
             FROM Drive_Application__c
             WHERE Placement_Drive__c = :driveId
               AND Student__c IN :candidates
-            WITH SYSTEM_MODE
+            WITH USER_MODE
         ]) {
             existingByStudent.put(da.Student__c, da);
         }
@@ -213,7 +213,7 @@ public with sharing class DriveBoardController {
         }
 
         if (!toInsert.isEmpty()) {
-            Database.SaveResult[] insResults = Database.insert(toInsert, false, AccessLevel.SYSTEM_MODE);
+            Database.SaveResult[] insResults = Database.insert(toInsert, false, AccessLevel.USER_MODE);
             for (Database.SaveResult sr : insResults) {
                 if (sr.isSuccess()) {
                     summary.successCount++;
@@ -224,7 +224,7 @@ public with sharing class DriveBoardController {
             }
         }
         if (!toUpdate.isEmpty()) {
-            Database.SaveResult[] updResults = Database.update(toUpdate, false, AccessLevel.SYSTEM_MODE);
+            Database.SaveResult[] updResults = Database.update(toUpdate, false, AccessLevel.USER_MODE);
             for (Database.SaveResult sr : updResults) {
                 if (sr.isSuccess()) {
                     summary.successCount++;

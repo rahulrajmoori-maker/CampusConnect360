@@ -38,3 +38,4 @@
 - **Campus Criteria-Based Sharing**: Native criteria sharing cannot traverse Lookup `Application__c.Programme__r.Campus__r.State__c`; **Apex Managed Sharing** (`ApplicationSharingService`) is scheduled for Phase 8.
 - **`Bypass_Validation` Custom Permission**: Left **unassigned** (`0` `SetupEntityAccess` records) across all profiles and permission sets.
 - **User Assignments**: Zero permission sets, groups, or roles were assigned to users.
+- **Phase 9 `DriveBoardController` Remediation**: Every SOQL query (`WITH USER_MODE`) and DML statement (`AccessLevel.USER_MODE`) enforces full CRUD/FLS + `with sharing`. Verified against `Placement_Cell` via `System.runAs()` (dry-run `0Afbm00000tp9ZSCAY`, `5/5` passing, `95.2%` coverage). `Minimum Access - Salesforce` is blocked on all 3 methods; `Standard Platform User` + `Placement_Cell` sees `0` unshared Contacts under `with sharing`.
