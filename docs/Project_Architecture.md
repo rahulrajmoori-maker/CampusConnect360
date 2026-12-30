@@ -19,7 +19,7 @@
 | Phase 3 Formulas & Roll-Ups | **Deployed & Verified** (`0Afbm00000tnj4MCAQ`, 14/14 components: `Application__c` 9, `Placement_Drive__c` 4, `Campus__c` 1) |
 | Phase 4 Lightning UI & Apps | **Deployed & Verified** (`0Afbm00000to4dRCAQ`, 21/21 components: 7 tabs, 2 RTs, 3 compact layouts, 2 layouts, 2 paths, 2 apps, 3 FlexiPages incl. Dynamic Forms) |
 | Phase 5 Validation Rules | **Deployed & Verified** (`0Afbm00000tnb6oCAA`, 20/20 components: `Bypass_Validation` + 19 active validation rules) |
-| Phase 6 Flow Automation | **Local Validated, Not Deployed** (`0Afbm00000tnZrOCAU`, 4/4 core Flows in `Draft`; 5 reminder/approval/placement Flows documented as blocked on missing fields/queues/emails) |
+| Phase 6 Flow Automation | **Deployed & Verified in `Draft`** (`0Afbm00000toAyzCAE`, 4/4 core Flows, NOT activated; 5 reminder/approval/placement Flows documented as blocked) |
 
 ### Org Limits Snapshot
 | Limit | Remaining | Max |

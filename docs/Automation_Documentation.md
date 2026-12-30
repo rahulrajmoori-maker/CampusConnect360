@@ -2,7 +2,8 @@
 
 - **Branch**: `feature/phase-06-flow-automation`
 - **API Version**: `68.0`
-- **Validated Dry-Run**: `0Afbm00000tnZrOCAU` (`4/4` core Flows, `0` invalid XML) — **Not yet deployed live**
+- **Validated Dry-Run**: `0Afbm00000tnZrOCAU` (`4/4`); preflight `0Afbm00000tnsduCAA` (`4/4`)
+- **Live Deployment**: **`0Afbm00000toAyzCAE`** (`4/4` core Flows, **`status=Draft`**, NOT activated)
 - **Org Dependency Check**: `0` Queues exist in `CampusConnect` (`Group WHERE Type = 'Queue'`).
 
 ## 1. Flow Inventory
