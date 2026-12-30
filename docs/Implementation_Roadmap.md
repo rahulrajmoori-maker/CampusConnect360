@@ -16,7 +16,7 @@ Every phase follows the strict delivery cycle: **Inspect → Design → Inventor
 | **9** | Placement Drive Board LWC | 6 components (`driveBoard`, `studentCard`, `driveFilters`, `DriveFilterChannel`, `DriveBoardController`, test) | `feature/phase-09-placement-lwc` | **Deployed & Verified (`0Afbm00000tplV3CAI`, 5/5, 95.2%)** |
 | **10** | Reports & Dashboard | 9 components (2 folders, 6 reports, `CampusConnect_Command_Centre` dashboard with 7 components) | `feature/phase-10-reports-dashboard` | **Local Validated (`0Afbm00000tpoj3CAA`), Not Deployed** |
 | **11** | Data Migration | 7 synthetic CSVs (`391` records), generator & validation (`0` errors) — **NOT imported live** | `feature/phase-11-data-migration` | **Prepared & Validated (Pending Import Approval)** |
-| **12** | Integration & QA | End-to-end journey testing, Apex/Flow/LWC tests, CRUD/FLS/sharing/bulk/governor-limit checks | `feature/phase-12-qa` | Planned |
+| **12** | Integration & QA | Live Apex regression **`707bm00001jcUMb`** (**`15/15` passing**, 82%–100% per class), defect register (`8` items), UAT matrix | `feature/phase-12-qa` | **Complete (QA Findings Documented)** |
 | **13** | UAT & Final Delivery | Final documentation suite, test/deployment reports, demo script, release tag, UAT evidence | `develop` / `main` | Planned |
 
 ## Recommended Immediate Next Step
