@@ -2,7 +2,8 @@
 
 - **Branch**: `feature/phase-09-placement-lwc`
 - **API Version**: `68.0`
-- **Dry-Run Deploy ID**: `0Afbm00000tp9ZSCAY` (**`6/6` components**, **`5/5` tests passing**, **`95.2%` `DriveBoardController` coverage**, full **`WITH USER_MODE` / `AccessLevel.USER_MODE` + `with sharing`**) — **Not yet deployed live**
+- **Dry-Run Deploy ID**: `0Afbm00000tp9ZSCAY` (`6/6`, `5/5`, `95.2%`)
+- **Live Deployment ID**: **`0Afbm00000tplV3CAI`** (**`6/6` components**, **`5/5` tests passing**, **`95.2%` `DriveBoardController` coverage**, full **`WITH USER_MODE` / `AccessLevel.USER_MODE` + `with sharing`**)
 
 ## Components
 - **`DriveBoardController.cls`**: `with sharing` Apex controller exposing `getDriveSummary(Id)`, `getEligibleStudents(Id)` (typed DTOs, excludes accepted-offer students, enforces `Drive_Programme__c`, `Minimum_CGPA__c`, `Maximum_Active_Backlogs__c`), and `bulkShortlist(Id, List<Id>)` (re-checks eligibility, deduplicates, protects `Selected`/`Round 1 Cleared`/`Rejected` statuses, partial-success DML).
