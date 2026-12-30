@@ -2,7 +2,8 @@
 
 - **Branch**: `feature/phase-07-security`
 - **API Version**: `68.0`
-- **Validated Dry-Run**: `0Afbm00000toE6XCAU` (`9/9` components, `0` invalid XML) — **Not yet deployed live**
+- **Validated Dry-Run**: `0Afbm00000toE6XCAU` (`9/9`); preflight `0Afbm00000toErJCAU` (`9/9`)
+- **Live Deployment**: **`0Afbm00000tnaNgCAI`** (`9/9` components, verified via SOQL; `PermissionSets` remaining: `1,489 / 1,500`)
 
 ## 1. Live Org License & Capacity Baseline
 | License / Limit | Used / Total | Available | Design Impact |
