@@ -15,13 +15,15 @@
 | 9 | `Drive_Programme__c` | AutoNumber / Text | Not deployed | Planned (Phase 2) | Master-Detail(`Placement_Drive__c`); Master-Detail(`Programme__c`) |
 | 10 | `Drive_Application__c` | AutoNumber `DA-{000000}` | Not deployed | Planned (Phase 2) | Master-Detail(`Placement_Drive__c`); Required Lookup(`Contact`) `Student__c` |
 
-## 2. Standard Object Extensions (Phase 2)
+## 2. Standard Object Extensions (Phase 2.5 — Local Validated, Dry-Run `0Afbm00000tnLy6CAE`)
 
-| Standard Object | Planned Customizations |
-|---|---|
-| `Contact` | `Student_ID__c` (Unique External ID), `Date_of_Birth__c`, `CGPA__c`, `Active_Backlogs__c`, `Programme__c` (Lookup `Programme__c`), `Graduation_Year__c` |
-| `Account` | `Company` Record Type, `Industry` (standard), `Corporate_Identity_Number__c` (Unique External ID); plus one `CampusConnect – Applicants` Account per campus |
-| `User` | `Is_Faculty__c` (Checkbox) |
+| Standard Object | Customizations Implemented (9 Files) | Org Status |
+|---|---|---|
+| `Contact` | `Student_ID__c` (`Text(30)`, Unique Ext ID), `Date_of_Birth__c` (`Date`), `CGPA__c` (`Number(4,2)`), `Active_Backlogs__c` (`Number(3,0)`), `Programme__c` (`Lookup(Programme__c)`), `Graduation_Year__c` (`Number(4,0)`) | Local Validated (`9/9`), Not Deployed |
+| `Account` | `Company` Record Type (`active: true`), `Corporate_Identity_Number__c` (`Text(30)`, Unique Ext ID), standard `Industry` supported | Local Validated (`9/9`), Not Deployed |
+| `User` | `Is_Faculty__c` (`Checkbox`, default `false`) | Local Validated (`9/9`), Not Deployed |
+
+> Existing org sample fields (`Contact`: `Languages__c`, `Level__c`; `Account`: `Active__c`, `CustomerPriority__c`, `NumberofLocations__c`, `SLAExpirationDate__c`, `SLASerialNumber__c`, `SLA__c`, `UpsellOpportunity__c`) were left completely untouched. Zero naming conflicts.
 
 ## 3. Dependency Order for Phase 2 Deployment
 

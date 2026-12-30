@@ -30,4 +30,5 @@ Track only **genuine, verified evidence** captured directly from `CampusConnect`
 | **EV-008** | 2 | Completeness Audit | Field-by-field XML audit across all 10 custom objects (78 XML files, 0 invalid); confirmed relationships, formulas, auto-numbers, and deferred items | `docs/Phase_2_Final_Completeness_Audit.md` | 2026-12-30 | Verified |
 | **EV-009** | 2 | Deployment | Live deployment of 8 Phase 2 custom objects (API `68.0`) | Deploy ID `0Afbm00000tnsvdCAA` (53/53) | 2026-12-30 | Verified |
 | **EV-010** | 2 | Post-Deploy Audit | Live Metadata API retrieve confirming all 8 objects, 45 custom fields, relationships, formula, AutoNumbers, and sharing models | `phase2-retrieve/unpackaged.zip` | 2026-12-30 | Verified |
-| *EV-011+* | 2–13 | Pending | Standard object extensions, Formulas, UI, Validation Rules, Flows, Security, Apex, LWC, Reports, UAT | — | — | Not yet captured |
+| **EV-011** | 2.5 | Validation | Conflict inspection + XML validation + scoped dry-run for `Contact` (6 fields), `Account` (`Company` RT + 1 field), `User` (1 field) | Deploy ID `0Afbm00000tnLy6CAE` (9/9, 0 invalid XML) | 2026-12-30 | Verified |
+| *EV-012+* | 2.5–13 | Pending | Phase 2.5 live deploy, Formulas, UI, Validation Rules, Flows, Security, Apex, LWC, Reports, UAT | — | — | Not yet captured |
