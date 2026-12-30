@@ -1,0 +1,4 @@
+﻿"Name","Campus_Code__c","Country__c","State__c","City__c","Is_Active__c"
+"Chennai Campus","CC-TN-01","India","Tamil Nadu","Chennai","true"
+"Kochi Campus","CC-KL-01","India","Kerala","Kochi","true"
+"Ahmedabad Campus","CC-GJ-01","India","Gujarat","Ahmedabad","true"

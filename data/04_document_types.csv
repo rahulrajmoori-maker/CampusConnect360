@@ -1,0 +1,7 @@
+﻿"Name","Required_For__c","Is_Active__c"
+"Class 10 Marksheet","Both","true"
+"Class 12 Marksheet","Both","true"
+"ID Proof","Domestic","true"
+"Transfer Certificate","Domestic","true"
+"Passport","International","true"
+"Visa Copy","International","true"

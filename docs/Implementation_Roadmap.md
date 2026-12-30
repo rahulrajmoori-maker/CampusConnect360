@@ -15,7 +15,7 @@ Every phase follows the strict delivery cycle: **Inspect → Design → Inventor
 | **8** | Apex Business Logic | 43 components (`EligibilityEngine`, CMDT, `ApplicationTrigger`/`Handler`, `MeritListJob`, `Merit_List_Published__e`, `ApplicationSharingService`, `ProgrammeSeatUtilizationService`, tests) | `feature/phase-08-apex-framework` | **Deployed & Verified (`0Afbm00000tpeF3CAI`, 10/10, 93.33%)** |
 | **9** | Placement Drive Board LWC | 6 components (`driveBoard`, `studentCard`, `driveFilters`, `DriveFilterChannel`, `DriveBoardController`, test) | `feature/phase-09-placement-lwc` | **Deployed & Verified (`0Afbm00000tplV3CAI`, 5/5, 95.2%)** |
 | **10** | Reports & Dashboard | 9 components (2 folders, 6 reports, `CampusConnect_Command_Centre` dashboard with 7 components) | `feature/phase-10-reports-dashboard` | **Local Validated (`0Afbm00000tpoj3CAA`), Not Deployed** |
-| **11** | Data Migration | Idempotent external-ID upserts (3 Campuses, 12 Programmes, 6 Doc Types, 150 Applicants, 150 Applications, 10 Companies, 60 final-year students) + duplicate rules | `feature/phase-11-migration` | Planned |
+| **11** | Data Migration | 7 synthetic CSVs (`391` records), generator & validation (`0` errors) — **NOT imported live** | `feature/phase-11-data-migration` | **Prepared & Validated (Pending Import Approval)** |
 | **12** | Integration & QA | End-to-end journey testing, Apex/Flow/LWC tests, CRUD/FLS/sharing/bulk/governor-limit checks | `feature/phase-12-qa` | Planned |
 | **13** | UAT & Final Delivery | Final documentation suite, test/deployment reports, demo script, release tag, UAT evidence | `develop` / `main` | Planned |
 
