@@ -2,7 +2,8 @@
 
 - **Branch**: `feature/phase-08-apex-framework`
 - **API Version**: `68.0`
-- **Dry-Run Deploy ID**: `0Afbm00000toILRCA2` (**43/43 components**, **10/10 tests passing**, **93.33% overall coverage**) — **Not yet deployed live**
+- **Dry-Run Deploy ID**: `0Afbm00000toILRCA2` (`43/43`, `10/10`, `93.33%`)
+- **Live Deployment ID**: **`0Afbm00000tpeF3CAI`** (**`43/43` components**, **`10/10` tests passing**, **`93.33%` overall coverage**, `ApplicationTrigger` Active, 7 CMDT records verified)
 
 ## Components Created
 - **Custom Metadata Type**: `Eligibility_Rule_Config__mdt` + 7 default records (`MIN_QUALIFYING`, `MIN_ENTRANCE`, `MIN_AGE`, `INTL_DOC_PASSPORT`, `MIN_CGPA`, `MAX_BACKLOGS`, `PROG_ALLOWED`).
