@@ -63,3 +63,13 @@
 - **Paths (2)**: `Application_Domestic_Path`, `Application_International_Path` (`Submitted → Document Verification → Interview → Offered → Accepted → Enrolled`).
 - **Lightning Apps (2)**: `CampusConnect_Admissions`, `CampusConnect_Placements`. Utility bar Walk-in Flow deferred until Phase 6 Flow exists.
 - **FlexiPages (3)**: `Application_Record_Page`, `Placement_Drive_Record_Page`, `Drive_Application_Record_Page` (**Dynamic Forms** visibility rule: `Offer_Status__c` & `Offered_CTC__c` shown only when `Status__c EQUAL Selected`).
+
+## 7. Phase 5 Validation Rules & Bypass Permission (20 Components — Dry-Run `0Afbm00000tntTWCAY`, Not Deployed)
+- **Custom Permission**: `Bypass_Validation` (not assigned to any user/profile yet; intended for future controlled admin/automation permission set).
+- **`Application__c` (6)**: `VR_App_Entrance_Score_Range` (0–100), `VR_App_Qualifying_Pct_Range` (0–1 decimal), `VR_App_Positive_Merit_Rank` (>0), `VR_App_Require_Programme`, `VR_App_Int_Passport_Quota` (`VR-02`), `VR_App_Interview_Docs_Verified` (`VR-01`). *(No Offer Date field exists — not invented.)*
+- **`Application_Document__c` (2)**: `VR_Doc_Reject_Requires_Reason`, `VR_Doc_No_Reason_If_Not_Rejected`.
+- **`Interview__c` (4)**: `VR_Int_Comm_Score_Range`, `VR_Int_Subject_Score_Range`, `VR_Int_Attitude_Score_Range` (0–10), `VR_Int_Score_Requires_Date` (`VR-03`).
+- **`Scholarship__c` (2)**: `VR_Sch_Percentage_Range` (>0% and ≤100%), `VR_Sch_Decision_Requires_Just`.
+- **`Placement_Drive__c` (3)**: `VR_Drive_CGPA_Range` (0–10), `VR_Drive_Backlogs_NonNegative`, `VR_Drive_CTC_NonNegative`.
+- **`Drive_Application__c` (2)**: `VR_DA_Offered_CTC_NonNegative`, `VR_DA_Offer_Requires_Selected` (`VR-05`).
+- All 19 rules check `NOT($Permission.Bypass_Validation)`. `VR-04` (country-specific mobile) deferred until a mobile field design is finalized.

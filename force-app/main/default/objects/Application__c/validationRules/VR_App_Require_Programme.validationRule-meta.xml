@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_App_Require_Programme</fullName>
+    <active>true</active>
+    <description>Requires a Programme to be selected on every Application (Applicant is already required at field level).</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; ISBLANK(Programme__c)</errorConditionFormula>
+    <errorDisplayField>Programme__c</errorDisplayField>
+    <errorMessage>Please select a Programme for this Application.</errorMessage>
+</ValidationRule>

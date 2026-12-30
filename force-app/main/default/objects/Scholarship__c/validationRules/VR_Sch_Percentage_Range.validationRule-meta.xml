@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Sch_Percentage_Range</fullName>
+    <active>true</active>
+    <description>Ensures Scholarship Percentage is greater than 0% and at most 100% (stored as decimal 0..1).</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; (Percentage__c &lt;= 0 || Percentage__c &gt; 1)</errorConditionFormula>
+    <errorDisplayField>Percentage__c</errorDisplayField>
+    <errorMessage>Scholarship Percentage must be greater than 0% and no greater than 100%.</errorMessage>
+</ValidationRule>

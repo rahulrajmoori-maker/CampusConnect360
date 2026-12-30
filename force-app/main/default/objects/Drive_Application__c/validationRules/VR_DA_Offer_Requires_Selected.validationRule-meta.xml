@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_DA_Offer_Requires_Selected</fullName>
+    <active>true</active>
+    <description>VR-05: Offer Status and Offered CTC can only be set when Drive Application Status is Selected.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISPICKVAL(Status__c, "Selected")) &amp;&amp; (NOT(ISBLANK(TEXT(Offer_Status__c))) || NOT(ISBLANK(Offered_CTC__c)))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Offer Status and Offered CTC can only be populated when Status is Selected.</errorMessage>
+</ValidationRule>

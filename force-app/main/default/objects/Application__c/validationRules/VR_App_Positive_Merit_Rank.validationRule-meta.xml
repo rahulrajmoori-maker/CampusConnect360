@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_App_Positive_Merit_Rank</fullName>
+    <active>true</active>
+    <description>Ensures Merit Rank is a positive number when populated.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(Merit_Rank__c)) &amp;&amp; Merit_Rank__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Merit_Rank__c</errorDisplayField>
+    <errorMessage>Merit Rank must be greater than 0.</errorMessage>
+</ValidationRule>

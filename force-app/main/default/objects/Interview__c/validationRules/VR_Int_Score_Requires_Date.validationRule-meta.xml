@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Int_Score_Requires_Date</fullName>
+    <active>true</active>
+    <description>VR-03: Requires Interview Date/Time before recording interview scores.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; (NOT(ISBLANK(Communication_Score__c)) || NOT(ISBLANK(Subject_Score__c)) || NOT(ISBLANK(Attitude_Score__c))) &amp;&amp; ISBLANK(Interview_Date_Time__c)</errorConditionFormula>
+    <errorDisplayField>Interview_Date_Time__c</errorDisplayField>
+    <errorMessage>Interview Date/Time must be entered before recording interview scores.</errorMessage>
+</ValidationRule>
