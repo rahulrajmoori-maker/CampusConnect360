@@ -5,9 +5,9 @@ Every phase follows the strict delivery cycle: **Inspect → Design → Inventor
 | Phase | Title | Scope | Suggested Branch | Status |
 |---:|---|---|---|---|
 | **0** | Environment & Architecture Audit | Inspect DX project, Git, org state, limits, write 5 baseline docs | `master` | **Complete (awaiting review)** |
-| **1** | Foundation (`Campus__c`, `Programme__c`) | Validate, approve, and deploy Batch 1 (25 components); verify in org | `master` | Local validated (`0Afbm00000tnSBZCA2`), **not deployed** |
-| **2** | Remaining Data Model (8 Objects + Standard Extensions) | Create `Application__c`, `Document_Type__c`, `Application_Document__c`, `Interview__c`, `Scholarship__c`, `Placement_Drive__c`, `Drive_Programme__c`, `Drive_Application__c`; extend `Contact`, `Account`, `User` | `feature/phase-02-data-model` | Planned |
-| **3** | Formulas & Roll-Up Engine | Merit Score, interview roll-ups (`SUM / COUNT`), doc counts, scholarship calculations, Drive metrics, Campus Total Intake, Apex seat utilization design | `feature/phase-03-formulas` | Planned |
+| **1** | Foundation (`Campus__c`, `Programme__c`) | Validate, approve, and deploy Batch 1 (25 components); verify in org | `master` | **Deployed & Verified** (`0Afbm00000tnk3dCAA`) |
+| **2** | Remaining Data Model (8 Objects + Standard Extensions) | 8 custom objects (`0Afbm00000tnsvdCAA`) + Phase 2.5 std extensions (`0Afbm00000tnw6PCAQ`) | `feature/phase-02-data-model` / `feature/phase-02-5-standard-extensions` | **Deployed & Verified** |
+| **3** | Formulas & Roll-Up Engine | 14 fields (`Application__c` 9, `Placement_Drive__c` 4, `Campus__c` 1); Apex seat-fill architecture documented for Phase 8 | `feature/phase-03-formulas` | **Local Validated (`0Afbm00000tn8pcCAA`), Not Deployed** |
 | **4** | Lightning Apps & UI Configuration | Admissions & Placements apps, utility bar, Domestic/International record types & layouts, compact layouts, Path, Dynamic Forms | `feature/phase-04-lightning-ui` | Planned |
 | **5** | Validation Rules | VR-01 through VR-05 + `Bypass_Validation` custom permission + negative tests | `feature/phase-05-validation` | Planned |
 | **6** | Salesforce Flow Automation | 9 Flows (before-save queue, checklist, doc status sync, offer acceptance, daily reminder, drive reminder, offer deadline, scholarship approval, walk-in screen flow) | `feature/phase-06-flows` | Planned |

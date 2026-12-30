@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shortlisted_Count__c</fullName>
+    <description>Count of Drive_Application__c records with Status = Shortlisted.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Number of students currently in Shortlisted status.</inlineHelpText>
+    <label>Shortlisted Count</label>
+    <summaryFilterItems>
+        <field>Drive_Application__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Shortlisted</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Drive_Application__c.Placement_Drive__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

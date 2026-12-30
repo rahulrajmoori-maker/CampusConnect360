@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Documents_Required_Count__c</fullName>
+    <description>Count of all checklist Application_Document__c records linked to this Application. Assumes all generated checklist items are required (no Is_Optional__c flag on Document_Type__c).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Total number of required document checklist items for this application.</inlineHelpText>
+    <label>Documents Required Count</label>
+    <summaryForeignKey>Application_Document__c.Application__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

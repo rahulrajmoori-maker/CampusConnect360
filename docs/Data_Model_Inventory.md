@@ -38,3 +38,19 @@
 - **`Campus__c` (10 fields)**: `Campus_Code__c` (Unique Ext ID), `Country__c` (Picklist: India), `State__c` (Dependent Picklist: Tamil Nadu, Kerala, Gujarat), `Campus_Director__c` (Lookup `User`), plus retained optional fields `City__c`, `Address__c`, `Email__c`, `Phone__c`, `Website__c`, `Is_Active__c`.
 - **`Programme__c` (13 fields)**: `Programme_Code__c` (Unique Ext ID), `Degree__c` (B.Tech, M.Tech, MBA, BBA), `Annual_Fee__c`, `Total_Intake__c`, `Merit_Seats__c`, `Management_Seats__c`, `International_Seats__c`, `Minimum_Qualifying_Percentage__c`, `Campus__c` (Master-Detail `Campus__c`), plus retained optional fields `Department__c`, `Duration_Years__c`, `Is_Active__c`, `Description__c`.
 - **Unrelated Org Custom Objects (Untouched)**: `Broker__c`, `Electronics__c`, `Property__c`, `Travel_Expense__c`, `math__c`, `showroom__c`.
+
+## 5. Phase 3 Formulas & Roll-Up Summary Fields (14 Fields — Dry-Run `0Afbm00000tn8pcCAA`, Not Deployed)
+
+- **`Application__c` (9)**:
+  - `Merit_Score__c` (`Formula Number`): `(0.6 * BLANKVALUE(Entrance_Score__c, 0)) + (0.4 * (BLANKVALUE(Qualifying_Exam_Percentage__c, 0) * 100))`
+  - `Interview_Count__c` (`Summary COUNT` of `Interview__c.Application__c`)
+  - `Total_Interview_Score__c` (`Summary SUM` of `Interview__c.Total_Score__c`)
+  - `Average_Interview_Score__c` (`Formula Number`): `IF(Interview_Count__c = 0, 0, Total_Interview_Score__c / Interview_Count__c)`
+  - `Documents_Verified_Count__c` (`Summary COUNT` of `Application_Document__c` where `Status__c = 'Verified'`)
+  - `Documents_Required_Count__c` (`Summary COUNT` of `Application_Document__c` — *assumes all generated checklist items are required; no `Is_Optional__c` flag exists*)
+  - `Ready_for_Interview__c` (`Formula Checkbox`): `AND(Documents_Required_Count__c > 0, Documents_Verified_Count__c = Documents_Required_Count__c)`
+  - `Approved_Scholarship_Percentage__c` (`Summary MAX` of `Scholarship__c.Percentage__c` where `Status__c = 'Approved'`)
+  - `Scholarship_Amount__c` (`Formula Currency`): `BLANKVALUE(Programme__r.Annual_Fee__c, 0) * BLANKVALUE(Approved_Scholarship_Percentage__c, 0)` *(no `/100`; Salesforce stores Percent as decimal)*
+- **`Placement_Drive__c` (4)**: `Applicants_Count__c` (`COUNT`), `Shortlisted_Count__c` (`COUNT` `Status__c = 'Shortlisted'`), `Selected_Count__c` (`COUNT` `Status__c = 'Selected'`), `Selection_Rate__c` (`Formula Percent`: `IF(Applicants_Count__c = 0, 0, Selected_Count__c / Applicants_Count__c)`).
+- **`Campus__c` (1)**: `Total_Intake__c` (`Summary SUM` of `Programme__c.Total_Intake__c`).
+- **Deferred to Phase 8 (`Programme__c` Seat Fill)**: `Application__c.Programme__c` remains a `Lookup`, so native roll-up summary is unsupported. Seat utilization will be calculated via bulk-safe Apex aggregation (`AggregateResult` grouped by `Programme__c` and `Quota__c`) in Phase 8.

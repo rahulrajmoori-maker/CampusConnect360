@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Intake__c</fullName>
+    <description>Sum of Total_Intake__c across all Programme__c records belonging to this Campus.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Total approved student intake across all programmes at this campus.</inlineHelpText>
+    <label>Total Intake</label>
+    <summarizedField>Programme__c.Total_Intake__c</summarizedField>
+    <summaryForeignKey>Programme__c.Campus__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

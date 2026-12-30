@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Selection_Rate__c</fullName>
+    <description>Percentage of applicants selected in this placement drive (0% if no applicants).</description>
+    <externalId>false</externalId>
+    <formula>IF(Applicants_Count__c = 0, 0, Selected_Count__c / Applicants_Count__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Selected Count divided by Applicants Count (shown as percentage).</inlineHelpText>
+    <label>Selection Rate</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>
