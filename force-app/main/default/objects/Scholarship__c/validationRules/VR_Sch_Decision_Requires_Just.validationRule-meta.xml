@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Sch_Decision_Requires_Just</fullName>
+    <active>true</active>
+    <description>Requires Justification when a Scholarship is Approved or Rejected.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; (ISPICKVAL(Status__c, "Approved") || ISPICKVAL(Status__c, "Rejected")) &amp;&amp; ISBLANK(Justification__c)</errorConditionFormula>
+    <errorDisplayField>Justification__c</errorDisplayField>
+    <errorMessage>Please provide Justification before marking a Scholarship Approved or Rejected.</errorMessage>
+</ValidationRule>

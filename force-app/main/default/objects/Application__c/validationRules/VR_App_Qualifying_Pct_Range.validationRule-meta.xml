@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_App_Qualifying_Pct_Range</fullName>
+    <active>true</active>
+    <description>Ensures Qualifying Exam Percentage is between 0% and 100% (stored as 0..1 decimal).</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(Qualifying_Exam_Percentage__c)) &amp;&amp; (Qualifying_Exam_Percentage__c &lt; 0 || Qualifying_Exam_Percentage__c &gt; 1)</errorConditionFormula>
+    <errorDisplayField>Qualifying_Exam_Percentage__c</errorDisplayField>
+    <errorMessage>Qualifying Exam Percentage must be between 0% and 100%.</errorMessage>
+</ValidationRule>

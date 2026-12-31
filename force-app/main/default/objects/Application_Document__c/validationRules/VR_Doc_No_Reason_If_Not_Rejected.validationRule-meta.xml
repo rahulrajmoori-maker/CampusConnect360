@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Doc_No_Reason_If_Not_Rejected</fullName>
+    <active>true</active>
+    <description>Prevents retaining a Rejection Reason on Pending or Verified documents.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISPICKVAL(Status__c, "Rejected")) &amp;&amp; NOT(ISBLANK(Rejection_Reason__c))</errorConditionFormula>
+    <errorDisplayField>Rejection_Reason__c</errorDisplayField>
+    <errorMessage>Clear the Rejection Reason unless the document Status is Rejected.</errorMessage>
+</ValidationRule>

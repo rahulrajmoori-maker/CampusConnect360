@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Drive_CTC_NonNegative</fullName>
+    <active>true</active>
+    <description>Prevents negative CTC values on Placement Drive.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(CTC__c)) &amp;&amp; CTC__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>CTC__c</errorDisplayField>
+    <errorMessage>CTC cannot be negative.</errorMessage>
+</ValidationRule>

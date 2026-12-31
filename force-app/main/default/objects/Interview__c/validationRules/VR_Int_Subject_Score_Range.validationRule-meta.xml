@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Int_Subject_Score_Range</fullName>
+    <active>true</active>
+    <description>Ensures Subject Score is between 0 and 10.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(Subject_Score__c)) &amp;&amp; (Subject_Score__c &lt; 0 || Subject_Score__c &gt; 10)</errorConditionFormula>
+    <errorDisplayField>Subject_Score__c</errorDisplayField>
+    <errorMessage>Subject Score must be between 0 and 10.</errorMessage>
+</ValidationRule>

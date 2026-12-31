@@ -1,0 +1,71 @@
+<template>
+    <lightning-card title="Placement Drive Board" icon-name="standard:people">
+        <div slot="actions">
+            <lightning-button
+                label={shortlistButtonLabel}
+                variant="brand"
+                disabled={isShortlistDisabled}
+                onclick={handleBulkShortlist}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+            <template lwc:if={driveSummary}>
+                <div class="slds-box slds-theme_shade slds-var-m-bottom_small">
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <p class="slds-text-title_caps">Company</p>
+                            <p class="slds-text-body_regular">{driveSummary.companyName}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <p class="slds-text-title_caps">Role</p>
+                            <p class="slds-text-body_regular">{driveSummary.jobRole}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <p class="slds-text-title_caps">Criteria</p>
+                            <p class="slds-text-body_regular">CGPA ≥ {driveSummary.minCgpa} | Backlogs ≤ {driveSummary.maxBacklogs}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                            <p class="slds-text-title_caps">Eligible / Selected</p>
+                            <p class="slds-text-body_regular">{filteredStudents.length} / {selectedCount}</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading eligible students" size="medium"></lightning-spinner>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-var-m-bottom_small" role="alert">
+                    <span>{errorMessage}</span>
+                    <lightning-button label="Retry" class="slds-var-m-left_small" onclick={handleRetry}></lightning-button>
+                </div>
+            </template>
+
+            <template lwc:if={showEmptyState}>
+                <div class="slds-box slds-text-align_center slds-var-p-around_large">
+                    <p class="slds-text-heading_small">No eligible students match the current criteria.</p>
+                    <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_x-small">
+                        Verify linked programmes on Drive Programmes or adjust your filters.
+                    </p>
+                </div>
+            </template>
+
+            <template lwc:if={hasStudents}>
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <template for:each={studentCards} for:item="item">
+                        <div key={item.student.studentId} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-var-m-bottom_small">
+                            <c-student-card
+                                student={item.student}
+                                selected={item.selected}
+                                onselectionchange={handleSelectionChange}>
+                            </c-student-card>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

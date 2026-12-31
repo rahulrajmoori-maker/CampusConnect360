@@ -1,0 +1,7 @@
+﻿"Document_Type_Code__c","Name","Required_For__c","Is_Active__c"
+"BOTH_CLASS_10","Class 10 Marksheet","Both","true"
+"BOTH_CLASS_12","Class 12 Marksheet","Both","true"
+"DOM_ID_PROOF","ID Proof","Domestic","true"
+"DOM_TRANSFER_CERT","Transfer Certificate","Domestic","true"
+"INT_PASSPORT","Passport","International","true"
+"INT_VISA_COPY","Visa Copy","International","true"

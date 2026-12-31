@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Doc_Reject_Requires_Reason</fullName>
+    <active>true</active>
+    <description>Requires a Rejection Reason when an Application Document is marked Rejected.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; ISPICKVAL(Status__c, "Rejected") &amp;&amp; ISBLANK(Rejection_Reason__c)</errorConditionFormula>
+    <errorDisplayField>Rejection_Reason__c</errorDisplayField>
+    <errorMessage>Please provide a Rejection Reason when marking a document as Rejected.</errorMessage>
+</ValidationRule>

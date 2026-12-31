@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type_Code__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Stable, unique, case-insensitive external identifier for repeatable Document_Type__c upserts and parent-key lookups during data migration.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Enter a unique document type code such as BOTH_CLASS_10, DOM_ID_PROOF, or INT_PASSPORT.</inlineHelpText>
+    <label>Document Type Code</label>
+    <length>40</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

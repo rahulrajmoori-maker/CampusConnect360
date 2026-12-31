@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Drive_CGPA_Range</fullName>
+    <active>true</active>
+    <description>Ensures Minimum CGPA is between 0 and 10.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(Minimum_CGPA__c)) &amp;&amp; (Minimum_CGPA__c &lt; 0 || Minimum_CGPA__c &gt; 10)</errorConditionFormula>
+    <errorDisplayField>Minimum_CGPA__c</errorDisplayField>
+    <errorMessage>Minimum CGPA must be between 0 and 10.</errorMessage>
+</ValidationRule>

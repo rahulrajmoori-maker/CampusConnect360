@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_Drive_Backlogs_NonNegative</fullName>
+    <active>true</active>
+    <description>Prevents negative values for Maximum Active Backlogs.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(Maximum_Active_Backlogs__c)) &amp;&amp; Maximum_Active_Backlogs__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Maximum_Active_Backlogs__c</errorDisplayField>
+    <errorMessage>Maximum Active Backlogs cannot be negative.</errorMessage>
+</ValidationRule>

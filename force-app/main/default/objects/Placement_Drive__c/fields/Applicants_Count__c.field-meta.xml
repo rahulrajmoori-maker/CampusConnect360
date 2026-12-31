@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applicants_Count__c</fullName>
+    <description>Total number of Drive_Application__c records linked to this Placement Drive.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Total students who applied to this placement drive.</inlineHelpText>
+    <label>Applicants Count</label>
+    <summaryForeignKey>Drive_Application__c.Placement_Drive__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

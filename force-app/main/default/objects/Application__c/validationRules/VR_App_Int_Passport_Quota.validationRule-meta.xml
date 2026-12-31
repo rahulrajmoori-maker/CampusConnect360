@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_App_Int_Passport_Quota</fullName>
+    <active>true</active>
+    <description>VR-02: International applications must specify a Passport Number and International Quota.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; RecordType.DeveloperName = "International" &amp;&amp; (ISBLANK(Passport_Number__c) || TEXT(Quota__c) &lt;&gt; "International")</errorConditionFormula>
+    <errorDisplayField>Passport_Number__c</errorDisplayField>
+    <errorMessage>International applications require a Passport Number and must use the International quota.</errorMessage>
+</ValidationRule>

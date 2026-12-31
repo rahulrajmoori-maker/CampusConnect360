@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_DA_Offered_CTC_NonNegative</fullName>
+    <active>true</active>
+    <description>Prevents negative Offered CTC on Drive Application.</description>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp; NOT(ISBLANK(Offered_CTC__c)) &amp;&amp; Offered_CTC__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Offered_CTC__c</errorDisplayField>
+    <errorMessage>Offered CTC cannot be negative.</errorMessage>
+</ValidationRule>

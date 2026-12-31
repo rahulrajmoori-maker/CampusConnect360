@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Corporate_Identity_Number__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique Corporate Identity Number (CIN) used for company identification and idempotent upserts.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Enter the company Corporate Identity Number (CIN).</inlineHelpText>
+    <label>Corporate Identity Number</label>
+    <length>30</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

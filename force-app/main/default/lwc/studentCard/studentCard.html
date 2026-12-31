@@ -1,0 +1,38 @@
+<template>
+    <article class="slds-card slds-card_boundary slds-var-p-around_small">
+        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <lightning-input
+                    type="checkbox"
+                    label={selectLabel}
+                    variant="label-hidden"
+                    checked={selected}
+                    onchange={handleToggle}
+                    class="slds-var-m-right_small">
+                </lightning-input>
+                <div>
+                    <h3 class="slds-text-heading_small">{student.studentName}</h3>
+                    <p class="slds-text-body_small slds-text-color_weak">{student.studentCode}</p>
+                </div>
+            </div>
+            <lightning-badge label={student.applicationStatus}></lightning-badge>
+        </div>
+        <div class="slds-grid slds-wrap slds-var-m-top_small slds-text-body_small">
+            <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_xx-small">
+                <span class="slds-text-color_weak">Programme: </span>
+                <span>{student.programmeName}</span>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-var-p-bottom_xx-small">
+                <span class="slds-text-color_weak">CGPA: </span>
+                <span>{student.cgpa}</span>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <span class="slds-text-color_weak">Active Backlogs: </span>
+                <span>{student.activeBacklogs}</span>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-badge label="Eligible" class="slds-theme_success"></lightning-badge>
+            </div>
+        </div>
+    </article>
+</template>

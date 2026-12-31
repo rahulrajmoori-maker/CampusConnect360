@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Set_Domestic_Default_Quota</name>
+        <label>Set Domestic Default Quota</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Quota__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Merit</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_International_Default_Quota</name>
+        <label>Set International Default Quota</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Quota__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>International</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Record_Type_Default_Quota</name>
+        <label>Check Record Type Default Quota</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>No Default Needed</defaultConnectorLabel>
+        <rules>
+            <name>Domestic_Blank_Quota</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Domestic</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Quota__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Domestic_Default_Quota</targetReference>
+            </connector>
+            <label>Domestic Blank Quota</label>
+        </rules>
+        <rules>
+            <name>International_Blank_Quota</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>International</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Quota__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_International_Default_Quota</targetReference>
+            </connector>
+            <label>International Blank Quota</label>
+        </rules>
+    </decisions>
+    <description>Before-Save flow on Application__c. Sets default Quota__c by Record Type when blank. Campus queue assignment is deferred until Phase 7 queues are created (0 queues currently exist in CampusConnect).</description>
+    <environments>Default</environments>
+    <interviewLabel>Application Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Application Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Record_Type_Default_Quota</targetReference>
+        </connector>
+        <object>Application__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

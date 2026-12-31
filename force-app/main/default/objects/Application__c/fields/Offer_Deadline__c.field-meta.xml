@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Offer_Deadline__c</fullName>
+    <description>Last date for the applicant to accept an admission offer.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Date by which the admission offer expires if not accepted.</inlineHelpText>
+    <label>Offer Deadline</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

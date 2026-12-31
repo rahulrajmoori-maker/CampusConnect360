@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student_ID__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique student identifier used for external system sync and idempotent upserts.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Enter the unique Student ID (e.g. CC-STU-0001).</inlineHelpText>
+    <label>Student ID</label>
+    <length>30</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>
