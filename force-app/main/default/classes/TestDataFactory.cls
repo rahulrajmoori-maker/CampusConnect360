@@ -117,6 +117,7 @@ public class TestDataFactory {
     public static Document_Type__c createDocumentType(String name, String requiredFor, Boolean doInsert) {
         Document_Type__c dt = new Document_Type__c(
             Name = name,
+            Document_Type_Code__c = nextCode('DOC'),
             Required_For__c = requiredFor,
             Is_Active__c = true
         );
