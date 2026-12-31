@@ -6,20 +6,17 @@
 - **Live Apex Trigger Check**: `ApplicationTrigger` = **`Active`** (`01qbm00000C25XlAAJ`)
 - **Bypass Permission Check**: `Bypass_Validation` `SetupEntityAccess` count = **`0`**
 
-## 1. Live Apex Regression Suite — Run `707bm00001jjxYp`
+## 1. Live Apex Regression Suite — Run `707bm00001jm2TJ` (Post-`DEF-09` Fix)
 | Metric | Value |
 |---|---|
-| Total Tests Executed | `18` (`15` test methods + `3` `@testSetup`) |
-| Passed / Failed | **`17` Passed / `1` Failed** (`94%` pass rate) |
+| Total Tests Executed | **`18`** (`15` test methods + `3` `@testSetup`) |
+| Passed / Failed | **`18` Passed / `0` Failed** (**`100%` pass rate**) |
 | Test-Run Code Coverage | **`94%`** (`497 / 530` lines) |
 | Org-Wide Coverage | **`75%`** |
 
-### Failure Found (`DEF-09`, New Regression from Phase 11.5)
-- **Method**: `ApplicationFrameworkTest.testFactoryHelpersForRemainingObjects`
-- **Error**: `System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Document_Type_Code__c]: [Document_Type_Code__c]`
-- **Root Cause**: `TestDataFactory.createDocumentType` (line 124) predated Phase 11.5's live deployment of required field `Document_Type__c.Document_Type_Code__c`.
-- **Safe Local Fix Applied (NOT deployed live)**: Added `Document_Type_Code__c = nextCode('DOC')` in `force-app/main/default/classes/TestDataFactory.cls`.
-- **Dry-Run Verification**: **`0Afbm00000tu7yPCAQ`** (`checkOnly=true`, `1/1` component) — **`ApplicationFrameworkTest` `5 / 5` PASS** (`0` failures). Awaiting explicit approval to deploy live.
+### Prior Failure Resolved (`DEF-09` — CLOSED)
+- Prior run `707bm00001jjxYp` (`17/18`) caught `REQUIRED_FIELD_MISSING: [Document_Type_Code__c]` in `TestDataFactory.createDocumentType`.
+- Fixed (`Document_Type_Code__c = nextCode('DOC')`), validated (`0Afbm00000ttkAcCAI`, `5/5`), deployed live (**`0Afbm00000tuCZtCAM`**, `1/1`), and re-verified via **`707bm00001jm2TJ` (`18/18` PASS, `0` failures)**.
 
 ### Per-Class Code Coverage (`707bm00001jjxYp`)
 | Class / Trigger | Covered % | Lines Covered / Total |
