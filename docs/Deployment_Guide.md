@@ -23,10 +23,11 @@ sf org display --target-org CampusConnect
 9. **Phase 8**: 43 Apex/CMDT/Event components (`RunSpecifiedTests`) — `0Afbm00000tpeF3CAI` (`43/43`, `10/10`, `93.33%`)
 10. **Phase 9**: 6 LWC/LMS/Controller components (`RunSpecifiedTests`) — `0Afbm00000tplV3CAI` (`6/6`, `5/5`, `95.2%`)
 
+11. **Phase 11.5**: `Document_Type__c.Document_Type_Code__c` & `Application__c.Migration_Key__c` — `0Afbm00000tu4PRCAY` (`2/2`, dry-run `0Afbm00000tu465CAA`)
+
 ## Pending Deployments / Manual Steps
 - **Phase 10 (Reports & Dashboard)**: Dry-run `0Afbm00000tpoj3CAA` (`9/9`) ready; deploy only after approval:
   `sf project deploy start --source-dir force-app/main/default/reports --source-dir force-app/main/default/dashboards --target-org CampusConnect --api-version 68.0 --wait 10`
-- **Phase 11.5 (Migration Hardening Schema — Pending Approval 1)**: Deploy ONLY `Document_Type__c.Document_Type_Code__c` and `Application__c.Migration_Key__c` (NOT yet deployed).
 - **Phase 11 (Data Migration — Pending Approval 2)**: Import `data/01_*.csv` through `07_*.csv` in order per [Data_Migration_Execution_Plan.md](Data_Migration_Execution_Plan.md) (`391` synthetic records).
 - **UI Activation**: Assign `Domestic`/`International` layouts, activate FlexiPages (`driveBoard` + `driveFilters` onto `Placement_Drive_Record_Page`), and assign Permission Sets to authorized users.
 

@@ -14,9 +14,9 @@
 | 1 | `01_company_accounts.csv` | `Account` (`Company` RT) | 10 | `Corporate_Identity_Number__c` | — |
 | 2 | `02_campuses.csv` | `Campus__c` | 3 | `Campus_Code__c` | — |
 | 3 | `03_programmes.csv` | `Programme__c` | 12 | `Programme_Code__c` | `Campus__r.Campus_Code__c` |
-| 4 | `04_document_types.csv` | `Document_Type__c` | 6 | `Document_Type_Code__c` *(local metadata ready — pending deploy)* | — |
+| 4 | `04_document_types.csv` | `Document_Type__c` | 6 | `Document_Type_Code__c` *(Deployed Live: `0Afbm00000tu4PRCAY`)* | — |
 | 5 | `05_applicant_contacts.csv` | `Contact` | 150 | `Student_ID__c` | `Programme__r.Programme_Code__c` |
-| 6 | `06_applications.csv` | `Application__c` | 150 | `Migration_Key__c` *(local metadata ready — pending deploy)* | `Applicant__r.Student_ID__c`, `Programme__r.Programme_Code__c` |
+| 6 | `06_applications.csv` | `Application__c` | 150 | `Migration_Key__c` *(Deployed Live: `0Afbm00000tu4PRCAY`)* | `Applicant__r.Student_ID__c`, `Programme__r.Programme_Code__c` |
 | 7 | `07_final_year_students.csv` | `Contact` | 60 | `Student_ID__c` | `Programme__r.Programme_Code__c` |
 | **Total** | | | **391** | | |
 
@@ -29,8 +29,9 @@
 - **Total Validation Errors**: **`0`**.
 
 ## 4. Phase 11.5 Idempotency Remediation Status
-- Added local External ID metadata (NOT yet deployed live):
-  - `Document_Type__c.Document_Type_Code__c` (`Text(40)`, `Unique`, `ExternalId`, case-insensitive, `required=true`)
-  - `Application__c.Migration_Key__c` (`Text(80)`, `Unique`, `ExternalId`, case-insensitive, `required=false` so manual UI records remain unaffected; AutoNumber `Name` unchanged)
-- **Local in-memory upsert simulation**: Run 1 inserted `391` records; Run 2 inserted `0`, updated `391`, with `0` unexpected overwrites. *(Note: Local simulation only — live Salesforce API upsert idempotency requires Approval 1 schema deploy + Approval 2 import.)*
+- **Deployed live & verified** (`0Afbm00000tu4PRCAY`, dry-run `0Afbm00000tu465CAA`, API `68.0`):
+  - `Document_Type__c.Document_Type_Code__c` (`00Nbm00004QTi6IEAT` — `Text(40)`, `Unique`, `ExternalId`, case-insensitive, `required=true`)
+  - `Application__c.Migration_Key__c` (`00Nbm00004QTi6HEAT` — `Text(80)`, `Unique`, `ExternalId`, case-insensitive, `required=false`; AutoNumber `Name` `APP-{000000}` unchanged)
+- **Data import status**: **NOT executed** (awaiting Approval 2).
+- **Local in-memory upsert simulation**: Run 1 inserted `391` records; Run 2 inserted `0`, updated `391`, with `0` unexpected overwrites. *(Live Salesforce API upsert idempotency test pending Approval 2.)*
 - See [Data_Migration_Execution_Plan.md](Data_Migration_Execution_Plan.md) for the full two-gate execution plan.

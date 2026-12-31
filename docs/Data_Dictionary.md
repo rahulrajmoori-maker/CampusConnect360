@@ -6,8 +6,8 @@ Summary of all **10 custom objects**, **3 standard object extensions**, **1 Cust
 |---|---|---|---|---|
 | `Campus__c` | Custom | Text | `ReadWrite` / `Read` | `Campus_Code__c` (Ext ID, Unique), `Campus_Director__c` (Lookup `User`), `Total_Intake__c` (Summary SUM) |
 | `Programme__c` | Custom | Text | `ControlledByParent` | `Programme_Code__c` (Ext ID, Unique), `Campus__c` (MD `Campus__c`) |
-| `Application__c` | Custom | `APP-{000000}` | `Private` / `Private` | `Migration_Key__c` (**Pending deploy**: Ext ID, Unique, Text 80), `Applicant__c` (Req Lookup `Contact`), `Programme__c` (**Lookup** `Programme__c`), `Domestic`/`International` RTs, 9 Phase 3 formula/roll-up fields |
-| `Document_Type__c` | Custom | Text | `ReadWrite` / `Read` | `Document_Type_Code__c` (**Pending deploy**: Ext ID, Unique, Text 40, Req), `Required_For__c` (`Domestic`, `International`, `Both`), `Is_Active__c` |
+| `Application__c` | Custom | `APP-{000000}` | `Private` / `Private` | `Migration_Key__c` (**Deployed `0Afbm00000tu4PRCAY`**: Ext ID, Unique, Text 80), `Applicant__c` (Req Lookup `Contact`), `Programme__c` (**Lookup** `Programme__c`), `Domestic`/`International` RTs, 9 Phase 3 formula/roll-up fields |
+| `Document_Type__c` | Custom | Text | `ReadWrite` / `Read` | `Document_Type_Code__c` (**Deployed `0Afbm00000tu4PRCAY`**: Ext ID, Unique, Text 40, Req), `Required_For__c` (`Domestic`, `International`, `Both`), `Is_Active__c` |
 | `Application_Document__c` | Custom | `DOC-{000000}` | `ControlledByParent` | `Application__c` (MD 0), `Document_Type__c` (MD 1), `Status__c`, `Rejection_Reason__c` |
 | `Interview__c` | Custom | `INT-{00000}` | `ControlledByParent` | `Application__c` (MD 0), `Interviewer__c` (Lookup `User`), `Total_Score__c` (Formula) |
 | `Scholarship__c` | Custom | `SCH-{00000}` | `ControlledByParent` | `Application__c` (MD 0), `Type__c`, `Percentage__c`, `Status__c`, `Justification__c` |
