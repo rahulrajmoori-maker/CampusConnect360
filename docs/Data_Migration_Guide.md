@@ -14,19 +14,23 @@
 | 1 | `01_company_accounts.csv` | `Account` (`Company` RT) | 10 | `Corporate_Identity_Number__c` | — |
 | 2 | `02_campuses.csv` | `Campus__c` | 3 | `Campus_Code__c` | — |
 | 3 | `03_programmes.csv` | `Programme__c` | 12 | `Programme_Code__c` | `Campus__r.Campus_Code__c` |
-| 4 | `04_document_types.csv` | `Document_Type__c` | 6 | `Name` (no Ext ID field yet — check before re-run!) | — |
+| 4 | `04_document_types.csv` | `Document_Type__c` | 6 | `Document_Type_Code__c` *(local metadata ready — pending deploy)* | — |
 | 5 | `05_applicant_contacts.csv` | `Contact` | 150 | `Student_ID__c` | `Programme__r.Programme_Code__c` |
-| 6 | `06_applications.csv` | `Application__c` | 150 | *(No External ID field on `Application__c` — see blocker)* | `Applicant__r.Student_ID__c`, `Programme__r.Programme_Code__c` |
+| 6 | `06_applications.csv` | `Application__c` | 150 | `Migration_Key__c` *(local metadata ready — pending deploy)* | `Applicant__r.Student_ID__c`, `Programme__r.Programme_Code__c` |
 | 7 | `07_final_year_students.csv` | `Contact` | 60 | `Student_ID__c` | `Programme__r.Programme_Code__c` |
 | **Total** | | | **391** | | |
 
-## 3. Automated Validation Results (`scripts/data/generate_migration_csvs.ps1`)
-- Unique External IDs verified across `Corporate_Identity_Number__c`, `Campus_Code__c`, `Programme_Code__c`, and `Student_ID__c` (`210` total unique Contact IDs).
+## 3. Automated Validation Results (`scripts/data/generate_migration_csvs.ps1` & `validate_migration_idempotency.ps1`)
+- Unique External IDs verified across `Corporate_Identity_Number__c`, `Campus_Code__c`, `Programme_Code__c`, `Document_Type_Code__c`, `Migration_Key__c`, and `Student_ID__c` (`210` total unique Contact IDs).
+- Byte-for-byte SHA-256 determinism confirmed across two isolated regenerations.
 - All parent key references resolve cleanly (`0` orphans).
 - Validation rules pre-checked: `VR-02` International Passport & Quota (`30/30` International rows valid), `Entrance_Score__c` 0–100, `Qualifying_Exam_Percentage__c` 0–100, `CGPA__c` 0–10, `Active_Backlogs__c >= 0`.
 - `Interview` status deliberately excluded from `06_applications.csv` so `VR_App_Interview_Docs_Verified` (`VR-01`) never blocks initial import.
 - **Total Validation Errors**: **`0`**.
 
-## 4. Idempotency Blockers (Honest Notes)
-- `Document_Type__c` and `Application__c` do **not** currently have custom External ID fields — re-running CSV imports for files `04` and `06` via Bulk API upsert requires adding external IDs or matching on existing IDs first.
-- All other objects (`Account`, `Campus__c`, `Programme__c`, `Contact`) support true idempotent external-ID upserts.
+## 4. Phase 11.5 Idempotency Remediation Status
+- Added local External ID metadata (NOT yet deployed live):
+  - `Document_Type__c.Document_Type_Code__c` (`Text(40)`, `Unique`, `ExternalId`, case-insensitive, `required=true`)
+  - `Application__c.Migration_Key__c` (`Text(80)`, `Unique`, `ExternalId`, case-insensitive, `required=false` so manual UI records remain unaffected; AutoNumber `Name` unchanged)
+- **Local in-memory upsert simulation**: Run 1 inserted `391` records; Run 2 inserted `0`, updated `391`, with `0` unexpected overwrites. *(Note: Local simulation only — live Salesforce API upsert idempotency requires Approval 1 schema deploy + Approval 2 import.)*
+- See [Data_Migration_Execution_Plan.md](Data_Migration_Execution_Plan.md) for the full two-gate execution plan.

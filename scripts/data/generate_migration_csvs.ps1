@@ -1,5 +1,8 @@
-$outDir = "C:\Users\R Rahul\.gemini\antigravity\scratch\CampusConnect360\data"
-New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+param(
+    [string]$OutDir = "C:\Users\R Rahul\.gemini\antigravity\scratch\CampusConnect360\data"
+)
+
+New-Item -ItemType Directory -Path $OutDir -Force | Out-Null
 
 # 1. Company Accounts (10)
 $industries = @("Technology","Finance","Consulting","Manufacturing","Healthcare","Telecommunications","Energy","Retail","Education","Media")
@@ -10,7 +13,7 @@ $companies = 1..10 | ForEach-Object {
         Industry = $industries[$_ - 1]
     }
 }
-$companies | Export-Csv "$outDir\01_company_accounts.csv" -NoTypeInformation -Encoding UTF8
+$companies | Export-Csv "$OutDir\01_company_accounts.csv" -NoTypeInformation -Encoding UTF8
 
 # 2. Campuses (3)
 $campuses = @(
@@ -18,7 +21,7 @@ $campuses = @(
     [pscustomobject]@{ Name = "Kochi Campus"; Campus_Code__c = "CC-KL-01"; Country__c = "India"; State__c = "Kerala"; City__c = "Kochi"; Is_Active__c = "true" },
     [pscustomobject]@{ Name = "Ahmedabad Campus"; Campus_Code__c = "CC-GJ-01"; Country__c = "India"; State__c = "Gujarat"; City__c = "Ahmedabad"; Is_Active__c = "true" }
 )
-$campuses | Export-Csv "$outDir\02_campuses.csv" -NoTypeInformation -Encoding UTF8
+$campuses | Export-Csv "$OutDir\02_campuses.csv" -NoTypeInformation -Encoding UTF8
 
 # 3. Programmes (12 - 4 per campus)
 $degrees = @(
@@ -46,18 +49,18 @@ foreach ($c in $campuses) {
         }
     }
 }
-$programmes | Export-Csv "$outDir\03_programmes.csv" -NoTypeInformation -Encoding UTF8
+$programmes | Export-Csv "$OutDir\03_programmes.csv" -NoTypeInformation -Encoding UTF8
 
-# 4. Document Types (6)
+# 4. Document Types (6) - Deterministic External ID: Document_Type_Code__c
 $docTypes = @(
-    [pscustomobject]@{ Name = "Class 10 Marksheet"; Required_For__c = "Both"; Is_Active__c = "true" },
-    [pscustomobject]@{ Name = "Class 12 Marksheet"; Required_For__c = "Both"; Is_Active__c = "true" },
-    [pscustomobject]@{ Name = "ID Proof"; Required_For__c = "Domestic"; Is_Active__c = "true" },
-    [pscustomobject]@{ Name = "Transfer Certificate"; Required_For__c = "Domestic"; Is_Active__c = "true" },
-    [pscustomobject]@{ Name = "Passport"; Required_For__c = "International"; Is_Active__c = "true" },
-    [pscustomobject]@{ Name = "Visa Copy"; Required_For__c = "International"; Is_Active__c = "true" }
+    [pscustomobject]@{ Document_Type_Code__c = "BOTH_CLASS_10"; Name = "Class 10 Marksheet"; Required_For__c = "Both"; Is_Active__c = "true" },
+    [pscustomobject]@{ Document_Type_Code__c = "BOTH_CLASS_12"; Name = "Class 12 Marksheet"; Required_For__c = "Both"; Is_Active__c = "true" },
+    [pscustomobject]@{ Document_Type_Code__c = "DOM_ID_PROOF"; Name = "ID Proof"; Required_For__c = "Domestic"; Is_Active__c = "true" },
+    [pscustomobject]@{ Document_Type_Code__c = "DOM_TRANSFER_CERT"; Name = "Transfer Certificate"; Required_For__c = "Domestic"; Is_Active__c = "true" },
+    [pscustomobject]@{ Document_Type_Code__c = "INT_PASSPORT"; Name = "Passport"; Required_For__c = "International"; Is_Active__c = "true" },
+    [pscustomobject]@{ Document_Type_Code__c = "INT_VISA_COPY"; Name = "Visa Copy"; Required_For__c = "International"; Is_Active__c = "true" }
 )
-$docTypes | Export-Csv "$outDir\04_document_types.csv" -NoTypeInformation -Encoding UTF8
+$docTypes | Export-Csv "$OutDir\04_document_types.csv" -NoTypeInformation -Encoding UTF8
 
 # 5. Applicant Contacts (150)
 $applicants = 1..150 | ForEach-Object {
@@ -74,15 +77,16 @@ $applicants = 1..150 | ForEach-Object {
         "Programme__r.Programme_Code__c" = $prog.Programme_Code__c
     }
 }
-$applicants | Export-Csv "$outDir\05_applicant_contacts.csv" -NoTypeInformation -Encoding UTF8
+$applicants | Export-Csv "$OutDir\05_applicant_contacts.csv" -NoTypeInformation -Encoding UTF8
 
-# 6. Applications (150)
+# 6. Applications (150) - Deterministic External ID: Migration_Key__c
 $statuses = @("Submitted","Document Verification","Offered","Accepted","Enrolled","Rejected","Withdrawn")
 $applications = 1..150 | ForEach-Object {
     $isIntl = ($_ % 5 -eq 0)
     $quota = if ($isIntl) { "International" } elseif ($_ % 3 -eq 0) { "Management" } else { "Merit" }
     $prog = $programmes[($_ - 1) % $programmes.Count]
     [pscustomobject]@{
+        Migration_Key__c = ("APP-MIG-2026-{0:D6}" -f $_)
         "Applicant__r.Student_ID__c" = ("CC-APP-{0:D4}" -f $_)
         "Programme__r.Programme_Code__c" = $prog.Programme_Code__c
         RecordTypeDeveloperName = if ($isIntl) { "International" } else { "Domestic" }
@@ -93,7 +97,7 @@ $applications = 1..150 | ForEach-Object {
         Passport_Number__c = if ($isIntl) { ("P{0:D7}" -f (1000000 + $_)) } else { "" }
     }
 }
-$applications | Export-Csv "$outDir\06_applications.csv" -NoTypeInformation -Encoding UTF8
+$applications | Export-Csv "$OutDir\06_applications.csv" -NoTypeInformation -Encoding UTF8
 
 # 7. Final-year Student Contacts (60)
 $students = 1..60 | ForEach-Object {
@@ -111,6 +115,6 @@ $students = 1..60 | ForEach-Object {
         Graduation_Year__c = 2027
     }
 }
-$students | Export-Csv "$outDir\07_final_year_students.csv" -NoTypeInformation -Encoding UTF8
+$students | Export-Csv "$OutDir\07_final_year_students.csv" -NoTypeInformation -Encoding UTF8
 
-Write-Host "Generated 7 CSV datasets in $outDir"
+Write-Host "Generated 7 CSV datasets (391 total records) in $OutDir"
